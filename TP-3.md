@@ -62,6 +62,32 @@ filter = sshd
 ## 2. Mise en place de l'authentification SSH par clé
 
 Indiquez si cette étape est mise en place, et documentez vos commandes.  
+- [X] Création des clées dans le dossier .ssh du $home
+> ssh-keygen -t ed25519 -a 100
+> 
+```
+Your identification has been saved in VpsDeFou
+
+Your public key has been saved in VpsDeFou.pub
+
+The key fingerprint is:
+SHA256:********************************* ekss@vps-fac63fe6
+
+The key's randomart image is:
++--[ED25519 256]--+
+|                 |
+|                 |
+|                 |
+|                 |
+|                 |
+|                 |
+|                 |
+|                 |
+|                 |
++----[SHA256]-----+
+```
+
+
 ## 3.  Prise en main du VPS
 
 Indiquez sur quel VPS un site web a été déployé. 
