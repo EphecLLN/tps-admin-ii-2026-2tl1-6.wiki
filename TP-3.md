@@ -46,13 +46,16 @@ Indiquez également soigneusement, pour chaque point, comment vous avez **valid�
 
 - [X] Installer Fail2ban et le configurer pour éviter les attaques brute-force sur SSH.  Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
 ```
+[DEFAULT]
+bantime = 30m
+findtime = 10m
+maxretry = 3
+backend = systemd
+
 [sshd]
 enabled = true
-port = 'mon port ssh'
+port = "mon port ssh"
 filter = sshd
-maxretry = 3
-findtime = 5m
-bantime  = 30m
 ```
 
 
