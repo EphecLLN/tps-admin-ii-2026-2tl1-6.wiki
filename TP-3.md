@@ -35,7 +35,14 @@ Indiquez également soigneusement, pour chaque point, comment vous avez **valid�
 > `sudo nano /etc/ssh/sshd_config` j'ai donc changer le "#PermitRootLogin prohibit-password" en "PermitRootLogin no"
 
 >  Et pour plus de sécurité j'ai désactiver le mot de passe root `"sudo passwd -l root"`
-- [ ] Configurer le pare-feu : Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
+- [X] Configurer le pare-feu : Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
+
+> Règle : ([RTFM](https://help.ubuntu.com/community/UFW))
+> * allow 53/tcp
+> * allow 53/udp
+> * allow 'port ssh'
+
+> J'ai aussi désactivé le LLmNR car c'est pas utile pour le moment (`sudo nano /etc/systemd/resolved.conf`)
 - [ ] Installer Fail2ban et le configurer pour éviter les attaques brute-force sur SSH.  Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
 
 
