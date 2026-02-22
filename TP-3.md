@@ -87,7 +87,7 @@ The key's randomart image is:
 +----[SHA256]-----+
 ```
 
-> Copie de la clé publique pour permettre la connexion
+> Copie de la clé publique pour permettre la connexion sur les users qu'on souhaite
 
 ```
 mkdir -p ~/.ssh
@@ -96,8 +96,10 @@ nano ~/.ssh/authorized_keys
 
 - [X] Désactiver la connexion par mdp 
 > Les modifications a faire (sshd_config.d/50-cloud-init.conf a priorité donc faut bien le modifier)
-> etc/ssh/ssh_config:   PasswordAuthentication no
->/etc/ssh/sshd_config.d/50-cloud-init.conf : PasswordAuthentication no
+
+> /etc/ssh/ssh_config:   PasswordAuthentication no
+
+> /etc/ssh/sshd_config.d/50-cloud-init.conf : PasswordAuthentication no
 
 ## 3.  Prise en main du VPS
 
