@@ -34,7 +34,7 @@ Indiquez également soigneusement, pour chaque point, comment vous avez **valid�
 - [X] Désactiver l'accès SSH de l'utilisateur ```root```
 > `sudo nano /etc/ssh/sshd_config` j'ai donc changer le "#PermitRootLogin prohibit-password" en "PermitRootLogin no"
 
->  Et pour plus de sécurité j'ai désactiver le mot de pass root "sudo passwd -l root"
+>  Et pour plus de sécurité j'ai désactiver le mot de passe root `"sudo passwd -l root"`
 - [ ] Configurer le pare-feu : Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
 - [ ] Installer Fail2ban et le configurer pour éviter les attaques brute-force sur SSH.  Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
 
