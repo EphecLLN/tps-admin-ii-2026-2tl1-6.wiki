@@ -5,7 +5,7 @@
 ![Description du gif](https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExaXNpaTJ0M3dkazlieW4xaXNoeWtkNjU3ZmV3Y3JkbmhwbndjaTZ3NyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/TYNOx4VEbFqQwamuY8/giphy.gif)
 
 ***
-## GROUPE 1 : 
+## GROUPE 6 : 
 * Matthieu Decreme : HE202579
 * Benjamin Junion : HE202482
 * Stefan Troch : HE112419
