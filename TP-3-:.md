@@ -14,8 +14,13 @@ Dans la TODO list ci-dessous, merci d'indiquer ce qui est réalisé et de docume
 
 Indiquez également soigneusement, pour chaque point, comment vous avez **validé** son implémentation. 
 
-- [ ] Mettre à jour le système d'exploitation.
-- [ ] Modifier le port d'écoute SSH par défaut.  
+- [X] Mettre à jour le système d'exploitation.
+> `sudo apt update` et `sudo apt upgrade`
+- [X] Modifier le port d'écoute SSH par défaut. 
+> `sudo nano /etc/ssh/sshd_config` j'ai donc mit un port connu et activé en retirant le '#' 
+> et j'ai redémarré mon VPS
+> J'ai vérifié que le port 22 ne marque plus et c'est le cas mon nouveau port est activé
+> `ssh -p <numéro_de_port> <utilisateur>@<adresse_ip>`
 - [ ] Créer un utilisateur avec des droits restreints
 - [ ] Désactiver l'accès SSH de l'utilisateur ```root```
 - [ ] Configurer le pare-feu : Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
