@@ -43,7 +43,17 @@ Indiquez également soigneusement, pour chaque point, comment vous avez **valid�
 > * allow 'port ssh'
 
 > J'ai aussi désactivé le LLmNR car c'est pas utile pour le moment (`sudo nano /etc/systemd/resolved.conf`)
-- [ ] Installer Fail2ban et le configurer pour éviter les attaques brute-force sur SSH.  Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
+
+- [X] Installer Fail2ban et le configurer pour éviter les attaques brute-force sur SSH.  Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
+```
+[sshd]
+enabled = true
+port = 'mon port ssh'
+filter = sshd
+maxretry = 3
+findtime = 5m
+bantime  = 30m
+```
 
 
 ## 2. Mise en place de l'authentification SSH par clé
