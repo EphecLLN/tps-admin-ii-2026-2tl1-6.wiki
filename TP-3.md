@@ -16,8 +16,10 @@ Indiquez également soigneusement, pour chaque point, comment vous avez **valid�
 
 - [X] Mettre à jour le système d'exploitation.
 > `sudo apt update` et `sudo apt upgrade`
-- [X] Modifier le port d'écoute SSH par défaut. 
-> `sudo nano /etc/ssh/sshd_config` j'ai donc mit un port connu et activé en retirant le '#' 
+- [X] Modifier le port d'écoute SSH par défaut.
+
+> `sudo nano /etc/ssh/sshd_config` j'ai donc mit un port connu et activé en retirant le '#'
+
 > et j'ai redémarré mon VPS
 
 > J'ai vérifié que le port 22 ne marche plus et c'est le cas mon nouveau port est activé
