@@ -19,8 +19,11 @@ Indiquez également soigneusement, pour chaque point, comment vous avez **valid�
 - [X] Modifier le port d'écoute SSH par défaut. 
 > `sudo nano /etc/ssh/sshd_config` j'ai donc mit un port connu et activé en retirant le '#' 
 > et j'ai redémarré mon VPS
-> J'ai vérifié que le port 22 ne marque plus et c'est le cas mon nouveau port est activé
+
+> J'ai vérifié que le port 22 ne marche plus et c'est le cas mon nouveau port est activé
+
 > `ssh -p <numéro_de_port> <utilisateur>@<adresse_ip>`
+
 - [ ] Créer un utilisateur avec des droits restreints
 - [ ] Désactiver l'accès SSH de l'utilisateur ```root```
 - [ ] Configurer le pare-feu : Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
