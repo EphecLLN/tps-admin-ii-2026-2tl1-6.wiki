@@ -15,7 +15,7 @@
 ## Voici Nos TPs
 1. [pas la]()
 2. [pas la]()
-3. [pas la]()
+3. [TP3 - Configuration de sécurité de base du VPS](https://github.com/EphecLLN/tps-admin-ii-2026-2tl1-6/wiki/TP-3)
 4. [pas la]()
 5. [pas la]()
 
