@@ -1,7 +1,9 @@
 # # TP4 : Mise en place et sécurisation du DNS public
+Noms des auteurs : 
 
-
-Noms des auteurs :  Troch Stéfan, Decrème Matthieu, Junion Benjamin
+* Matthieu Decreme : HE202579 - nom github : Ekss
+* Benjamin Junion : HE202482 - nom Github : Boureym
+* Stefan Troch : HE112419 - nom github : stefantroch(Erreur_504)
 Date de réalisation : 02/03/2026
 
 # 1. Installation et configuration de Bind en tant que serveur autoritaire sur un VPS
