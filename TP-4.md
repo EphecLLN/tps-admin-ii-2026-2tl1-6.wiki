@@ -109,9 +109,29 @@ zone "11-6.ephec-ti.be." {
 
 Faites le bilan de la validation : 
 - Quelles commandes avez-vous utilisées? 
+
+
+
 - Quels résultats avez-vous obtenus, et quelles conclusions pouvez-vous en tirer sur le fonctionnement de votre serveur DNS ?  
+Premiere étape : faire un ````named-checkzone l1-6.ephec-ti.be db.l1-6.ephec-ti.be```
+
 ici petit screen qui montre que la zone est ok 👍 
 <img width="871" height="54" alt="image" src="https://github.com/user-attachments/assets/4b433efc-c561-413f-9862-ecdfa33682aa" />
+
+ensuite on monte le tout dans un container  avec cette commande : 
+
+
+```
+docker run -d --name dns -p 53:53/udp -p 53:53/tcp --mount type=bind,source=$(pwd)/conf/named.conf,target=/etc/bind/named.conf --mount type=bind,source=$(pwd)/zones/db.1l-6.ephec-ti.be,target=/etc/bind/db.1l-6.ephec-ti.be internetsystemsconsortium/bind9:9.18
+```
+
+Pour finir par un petit dig de la zone : 
+<img width="765" height="444" alt="image" src="https://github.com/user-attachments/assets/4aeda4af-2bf2-491e-859c-aeded155b150" />
+
+
+> Le dig ne fonctionne pas sur www.google.com, logique on est sur un SOA.
+
+
 
 
 
