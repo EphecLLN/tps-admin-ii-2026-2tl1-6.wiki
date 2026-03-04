@@ -9,35 +9,98 @@ Date de réalisation : 02/03/2026
 
 # 1. Installation et configuration de Bind en tant que serveur autoritaire sur un VPS
 
-Pour pouvoir disposer d'un DNS public, il faut avant tout disposer d'un **nom de domaine**.  Nous utiliserons comme domaine parent le domaine **ephec-ti.be**, et chacun de votre groupe disposera de son propre sous-domaine, nommé selon le pattern suivant : ```l[1|2]-[#groupe].ephec-ti.be```. Par exemple, le groupe 2TL1-1 disposera du nom de domaine ```l1-1.ephec-ti.be```.     
-## 1.1. Préparation
+Pour pouvoir disposer d'un DNS public, il faut avant tout disposer d'un **nom de domaine**.  Nous utiliserons comme domaine parent le domaine **ephec-ti.be**, et chacun de votre groupe disposera de son propre sous-domaine, nommé selon le pattern suivant : ```l[1|2]-[#groupe].ephec-ti.be```. Par exemple, le groupe 2TL1-1 disposera du nom de domaine ```l1-1.ephec-ti.be```. 
 
-### Mise en place de l'environnement de travail.  
+-nom de domaine : ```l1-6.ephec-ti.be```
+    
 
-**Organisation du VPS**
+# 1.1 Préparation
 
-Quelle sera votre hiérarchie de répertoires?  
+## Organisation du VPS
 
-**Votre repository Github et son Wiki**
+### Hiérarchie des répertoires
 
-Quelle structure allez-vous donner au repository et au wiki ?  
+Nous avons choisi l’organisation suivante sur le VPS :
+ 
+```
+~/TP4/bind/
+├── conf/
+│ └── named.conf
+├── zones/
+│ └── db.l1-6.ephec-ti.be
+└── README.md
+```
+Cette structure permet de séparer :
 
-**Méthode de configuration**
+- Les fichiers de configuration (`conf/`)
+- Les fichiers de zone DNS (`zones/`)
+- La documentation locale (`README.md`)
 
-Quelle procédure de gestion des configurations votre groupe a-t'il choisi ? 
-### Nom de domaine 
+---
+
+J'ai modifié le fichier /etc/resolv.conf du VPS afin de ne plus écouter sur le port 53.
+Actuellement le fichier resolv.conf a 2 nameserver (8.8.8.8 et 1.1.1.1)
 
 / 
 ## 1.2. Mise en place du serveur autoritaire
 
 ### 1.2.1 Premier test du container
+j'ai créé un premier container DNS comme demandé.
+
+<img width="1276" height="430" alt="image" src="https://github.com/user-attachments/assets/195d1957-c883-4e0b-b838-ddb2fa158d0e" />
+
 
 Qu'observez-vous comme comportement pré-défini dans ce serveur Bind?  Indiquez vos observations et vos conclusions.  
+
+> la requête DIG effectuée (Screenshot au dessus) prouve que ce serveur n'est pas récursif. Il n'est pas configuré comme un résolveur. Ce comportement correspond a un serveur autoritaire.
+
+
 ### 1.2.2. Configuration du mode autoritaire 
 
-- Pour chacune des trois fonctionnalités listées plus haut, quelle(s) instruction(s) permet sa mise en oeuvre? 
+```
+options {
+  directory "/var/cache/bind";
+  // version statement for security to avoid hacking known weaknesses
+  // if the real version number is revealed
+  version "not currently available";
+  allow-query { any; };
+  allow-query-cache { none; };
+  recursion no;
+};
+
+zone "11-6.ephec-ti.be." {
+  type master;
+  file "/etc/bind/l1-6.zone";
+  allow-transfer {
+    none;
+  };
+};
+
+```
+
+- Interdiction de la récursion et de la mise en cache
+
+> ```recursion no;``` ```allow-query-cache { none; };```
+
+- Requêtes acceptées depuis tout l’Internet (nous souhaitons définir une zone publique)
+
+> ```allow-query { any; };```
+
+- Définition du serveur en tant que maître de la zone, en lui indiquant le fichier de zone à utiliser.
+
+ ``` zone "l1-6.ephec-ti.be." {
+  type master;
+  file "/etc/bind/l1-6.zone";
+}; 
+```
+
+
+
 - Pourquoi interdit-on la récursion ? 
+> Pas besoin d'envoyer les requetes sur internet. LE but n'est pas de faire un resolveur
+> Il doit repondre uniquement pour sa ZONE
 - Devez-vous configurer une zone inverse pour votre sous-domaine ?  Pourquoi ?  
+> Non.
 
 
 Reproduisez ici votre fichier ```named.conf``` ainsi que votre fichier de zone.  Indiquez également pour chacun le lien vers la version courante sur le repository.  
