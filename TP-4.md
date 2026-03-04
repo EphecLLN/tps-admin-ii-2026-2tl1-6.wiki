@@ -131,11 +131,14 @@ Pour finir par un petit dig de la zone :
 
 > Le dig ne fonctionne pas sur www.google.com, logique on est sur un SOA.
 
+un petit ```netstat -nltpu``` permet de vérifer que nos ports sont bien en écoute
+
+<img width="691" height="272" alt="image" src="https://github.com/user-attachments/assets/8f13b714-f604-4810-acf0-1fdab96b76fd" />
+
+Et en IPV6 aussi 
 
 
-
-
-- Comment avez-vous configuré les logs ? Y avez-vous bien accès ? 
+- Comment avez-vous configuré les logs ? Y avez-vous bien accès ? J'ai pas cor fait ça
 ## 1.2.3. Construction d'une image pour votre serveur autoritaire
 
 - Documentez votre Dockerfile. 
