@@ -57,26 +57,7 @@ Qu'observez-vous comme comportement pré-défini dans ce serveur Bind?  Indiquez
 
 ### 1.2.2. Configuration du mode autoritaire 
 
-```
-options {
-  directory "/var/cache/bind";
-  // version statement for security to avoid hacking known weaknesses
-  // if the real version number is revealed
-  version "not currently available";
-  allow-query { any; };
-  allow-query-cache { none; };
-  recursion no;
-};
 
-zone "11-6.ephec-ti.be." {
-  type master;
-  file "/etc/bind/l1-6.zone";
-  allow-transfer {
-    none;
-  };
-};
-
-```
 
 - Interdiction de la récursion et de la mise en cache
 
@@ -104,6 +85,27 @@ zone "11-6.ephec-ti.be." {
 
 
 Reproduisez ici votre fichier ```named.conf``` ainsi que votre fichier de zone.  Indiquez également pour chacun le lien vers la version courante sur le repository.  
+
+```
+options {
+  directory "/var/cache/bind";
+  // version statement for security to avoid hacking known weaknesses
+  // if the real version number is revealed
+  version "not currently available";
+  allow-query { any; };
+  allow-query-cache { none; };
+  recursion no;
+};
+
+zone "11-6.ephec-ti.be." {
+  type master;
+  file "/etc/bind/l1-6.zone";
+  allow-transfer {
+    none;
+  };
+};
+
+```
 
 Faites le bilan de la validation : 
 - Quelles commandes avez-vous utilisées? 
