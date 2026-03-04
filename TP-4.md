@@ -110,6 +110,11 @@ zone "11-6.ephec-ti.be." {
 Faites le bilan de la validation : 
 - Quelles commandes avez-vous utilisées? 
 - Quels résultats avez-vous obtenus, et quelles conclusions pouvez-vous en tirer sur le fonctionnement de votre serveur DNS ?  
+ici petit screen qui montre que la zone est ok 👍 
+<img width="871" height="54" alt="image" src="https://github.com/user-attachments/assets/4b433efc-c561-413f-9862-ecdfa33682aa" />
+
+
+
 - Comment avez-vous configuré les logs ? Y avez-vous bien accès ? 
 ## 1.2.3. Construction d'une image pour votre serveur autoritaire
 
