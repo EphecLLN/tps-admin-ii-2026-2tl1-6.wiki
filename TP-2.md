@@ -104,9 +104,9 @@ Ping fonctionne
 
 2. Documentez les commandes importantes. 
 
-`docker-compose up` =>récupere le .yaml qui est dans le dossier où on est et exe tout ça
+`docker compose up` =>récupere le .yaml qui est dans le dossier où on est et exe tout ça
 
-`docker-compose down` => down le compose en qui est up en ce moment
+`docker compose down` => down le compose en qui est up en ce moment où on est
 
 ## 4. Exercices récapitulatifs
 
