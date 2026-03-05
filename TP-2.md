@@ -96,6 +96,12 @@ Ping fonctionne
 ## 3. Docker-compose
 
 1. Qu'avez-vous observé lors de cette première expérience avec Docker Compose ?  Faites un court bilan sur base de screenshots. 
+
+<img width="1000" height="500" alt="image" src="https://github.com/user-attachments/assets/71ed680f-7dea-4790-a326-ecd24c17e119" />
+
+> On voit bien tous qui se crées
+
+
 2. Documentez les commandes importantes. 
 
 ## 4. Exercices récapitulatifs
