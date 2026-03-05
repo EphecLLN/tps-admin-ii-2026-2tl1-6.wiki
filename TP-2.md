@@ -34,6 +34,7 @@ docker run  -p 80:80
 `docker volume create \<nom du container>`
 
 > Les différences entre Docker Volume  et Bind Mount  
+
 | Critère                     | Docker Volume                                      | Bind Mount                                           |
 |-----------------------------|----------------------------------------------------|------------------------------------------------------|
 | Localisation des données    | Géré par Docker dans `/var/lib/docker/...`         | Chemin exact du host défini par l’utilisateur        |
