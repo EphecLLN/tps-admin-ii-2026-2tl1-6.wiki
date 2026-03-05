@@ -10,7 +10,7 @@ Volume Docker : partage de données entre containers
 
 Documentez les commandes importantes de cette section. 
 
-> Pour lancer un mount "--mount"
+> Pour lancer un mount "--mount" avec un dossier partagé avec l'hote
 ```
 docker run  -p 80:80 \
 			--name web \ 
