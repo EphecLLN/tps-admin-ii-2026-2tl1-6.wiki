@@ -113,7 +113,18 @@ Ping fonctionne
 
 ### 4.1. Mise en application simple
 
- Votre infrastructure est-elle conforme à ce qui était attendu?  Comment avez-vous pu la valider?  Donnez les commandes utilisées et illustrez le résultat par des screenshots. 
+<img width="1045" height="95" alt="image" src="https://github.com/user-attachments/assets/a0f3e626-2c03-4fa6-ba61-58e0f8376f60" />
+
+<img width="997" height="90" alt="image" src="https://github.com/user-attachments/assets/75c7fbcc-c2da-4740-8cc7-482d03a5c758" />
+
+<img width="1988" height="156" alt="image" src="https://github.com/user-attachments/assets/7afd2638-787e-4f79-a595-3c2f8c3cf031" />
+
+<img width="899" height="225" alt="image" src="https://github.com/user-attachments/assets/80cf5c74-4eda-4d8a-b48d-0c9fb382d88f" />
+
+<img width="910" height="224" alt="image" src="https://github.com/user-attachments/assets/bb331a33-89ba-4b63-8cbb-3374a81cd7c8" />
+
+> On voit bien que le container A ne peut que communiquer avec le B et le C que avec le B aussi
+
 
 ### 4.2. Exemple du cours théorique
 
