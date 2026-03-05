@@ -138,10 +138,30 @@ un petit ```netstat -nltpu``` permet de vérifer que nos ports sont bien en éco
 Et en IPV6 aussi 
 
 
-- Comment avez-vous configuré les logs ? Y avez-vous bien accès ? J'ai pas cor fait ça
+- Comment avez-vous configuré les logs ? Y avez-vous bien accès ? 
+Il faut lancer l'application dans le container en avant plan. sinon il faut se connecter au container
+
+```docker exec -t bin/sh``` et aller manuellement dans les logs. Pas pratique (container minimalise, il n'y a pas bash)
+
+la solution via ```docker logs dns_soa``` viendra via la création du dockerfile
+
 ## 1.2.3. Construction d'une image pour votre serveur autoritaire
 
 - Documentez votre Dockerfile. 
+
+```
+FROM internetsystemsconsortium/bind9:9.18
+
+ADD /conf/named.conf /etc/bind/named.conf
+ADD /zones/db.1l-6.ephec-ti.be /etc/bind/db.1l-6.ephec-ti.be
+RUN chown -R bind:bind /etc/bind/
+
+
+CMD [ "-g", "-c", "/etc/bind/named.conf", "-u", "bind"]
+```
+> j'ai retiré dans le CMD la commande permettant de lancer named.conf, car la config possède déjà un Entrypoint, du coup ça ne marchait pas.
+ici comme nous lançons la commande via -g, donc en avant-plan, les logs sont dispo via ```docker logs dns_soa```
+
 - Comment avez-vous validé votre image ? 
 ## 1.3. Délégation de la zone
 
