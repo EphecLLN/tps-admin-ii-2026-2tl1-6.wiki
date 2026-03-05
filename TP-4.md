@@ -163,6 +163,11 @@ CMD [ "-g", "-c", "/etc/bind/named.conf", "-u", "bind"]
 ici comme nous lançons la commande via -g, donc en avant-plan, les logs sont dispo via ```docker logs dns_soa```
 
 - Comment avez-vous validé votre image ? 
+> simplement en la construisant. ```build -t dns_soa .``` Je n'ai rencontré aucuns pb
+> Ensuite je l'ai rattachée a un container ```docker run -d --name dns_soa_l1-6 -p 53:53/tcp -p 53:53/udp dns_soa```
+> et pour finir en faisant un ```ps -a ``` j'ai constaté que le container tournait correctement.
+>les logs sont aussi disponibles
+
 ## 1.3. Délégation de la zone
 
 - Indiquez ici les deux Resource Records à transférer à la zone parente
