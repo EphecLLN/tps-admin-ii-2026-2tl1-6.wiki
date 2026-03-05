@@ -99,7 +99,7 @@ options {
 
 zone "11-6.ephec-ti.be." {
   type master;
-  file "/etc/bind/l1-6.zone";
+  file "/etc/bind/db.l1-6.ephec-ti.be";
   allow-transfer {
     none;
   };
@@ -153,7 +153,7 @@ la solution via ```docker logs dns_soa``` viendra via la création du dockerfile
 FROM internetsystemsconsortium/bind9:9.18
 
 ADD /conf/named.conf /etc/bind/named.conf
-ADD /zones/db.1l-6.ephec-ti.be /etc/bind/db.1l-6.ephec-ti.be
+ADD /zones/db.l1-6.ephec-ti.be /etc/bind/db.l1-6.ephec-ti.be
 RUN chown -R bind:bind /etc/bind/
 
 
@@ -171,6 +171,16 @@ ici comme nous lançons la commande via -g, donc en avant-plan, les logs sont di
 ## 1.3. Délégation de la zone
 
 - Indiquez ici les deux Resource Records à transférer à la zone parente
+
+```
+l1-6.ephec-ti.be.      IN NS   ns1.l1-6.ephec-ti.be.
+l1-6.ephec-ti.be.      IN NS   ns2.l1-6.ephec-ti.be.
+
+ns1.l1-6.ephec-ti.be.  IN A    91.134.137.7
+ns2.l1-6.ephec-ti.be.  IN A   91.134.138.142
+```
+Ici nous avons un ns primaire et un ns secondaire
+
 - Montrez via des screenshots que la délégation fonctionne.  
 
 ## 1.4. Validation du serveur autoritaire
