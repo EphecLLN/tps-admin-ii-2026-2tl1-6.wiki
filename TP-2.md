@@ -50,15 +50,48 @@ docker run  -p 80:80
 Documentez les commandes importantes de cette section. 
 ### 2.1. Réseau par défaut
 
-1.  Quelles sont les interfaces réseau et adresses IP de chaque container? Vous pouvez trouvez cette information soit depuis l'hôte avec un ```docker inspect```(cfr TP1), soit depuis le container lui-même.  Note dans ce dernier cas : Si la commande ```ip addr```n'est pas disponible, installez le package ```iproute2```. 
+1.  Quelles sont les interfaces réseau et adresses IP de chaque container? 
+- `172.17.0.2`
+- `172.17.0.3`
 2. Les containers peuvent-ils se joindre via ```ping``` ? 
+
+<img width="1245" height="289" alt="image" src="https://github.com/user-attachments/assets/7813ef3c-95bc-4529-910d-b5d91f666388" />
+
 3. Les containers ont-ils accès à Internet ? 
+
+<img width="1723" height="307" alt="image" src="https://github.com/user-attachments/assets/8853dd10-12bf-4113-98f1-c75982d368fa" />
+
 4. Est-ce une bonne idée d'utiliser ce réseau par défaut?  Quels en sont les avantages et les inconvénients ?  
+
+| Aspect                     | Avantages du mode *bridge*                               | Inconvénients du mode *bridge*                           |
+|---------------------------|-----------------------------------------------------------|-----------------------------------------------------------|
+| Isolation                 | Bonne isolation du réseau hôte                            | Peut compliquer certains tests réseau                     |
+| Gestion des ports         | Contrôle explicite via `-p` (évite conflits)              | Nécessite de mapper manuellement les ports                |
+| Communication interne     | DNS Docker intégré (nom des conteneurs)                   | —                                                         |
+| Sécurité                  | Moins d’exposition directe au réseau local                | —                                                         |
+| Performances              | Overhead NAT faible mais existant                         | Pas optimal pour workloads réseau très intensifs          |
+| Accessibilité réseau      | Parfait pour services internes ou dev                     | Pas visible directement sur le LAN sans port mapping      |
+| Cas d’usage typiques      | Stacks multi-conteneurs, dev, services isolés             | Services devant apparaître comme des machines du réseau   |
 
 ### 2.2. Réseaux définis par l'utilisateur 
 
-1. Le nouveau container ajouté sur le réseau ```my-net``` peut-il contacter les deux précédents (liés au réseau bridge par défaut)?  A-t-il accès à Internet?
+1. Création du réseaux 
+Subnet crée : `172.18.0.0/16`
+ip utilisés : `172.18.0.2/16`,`172.18.0.3/16`
+Ping fonctionne
+
 2. Quels sont les différences entre ce nouveau réseau et le bridge par défaut?  Quels en sont les avantages et inconvénients ? 
+
+| Critère                          | Bridge par défaut (`bridge`)                          | Bridge personnalisé (créé via `docker network create`)         |
+|----------------------------------|--------------------------------------------------------|-----------------------------------------------------------------|
+| Isolation                        | Isolation basique                                      | Isolation renforcée (réseau dédié)                             |
+| DNS interne Docker               | Limité, pas de résolution automatique entre conteneurs | Résolution DNS automatique par nom de conteneur                |
+| Communication entre conteneurs   | Possible mais moins pratique                           | Optimisée, pensée pour les stacks multi-conteneurs             |
+| Contrôle de l’adressage IP       | Non (Docker choisit)                                   | Oui (tu peux définir subnet, gateway, IP range)                |
+| Gestion des règles réseau        | Très limité                                            | Plus flexible (options de driver, IPAM, etc.)                  |
+| Lisibilité / organisation        | Tous les conteneurs non configurés finissent dedans    | Réseau propre, dédié à une application ou un projet            |
+| Sécurité                         | Plus exposé car partagé par défaut                     | Meilleure isolation entre projets                              |
+| Cas d’usage typique              | Tests rapides, conteneurs isolés                       | Environnements structurés, docker-compose, microservices       |
 
 ## 3. Docker-compose
 
