@@ -12,25 +12,38 @@ Documentez les commandes importantes de cette section.
 
 > Pour lancer un mount "--mount" avec un dossier partagé avec l'hote
 ```
-docker run  -p 80:80 \
-			--name web \ 
-			--mount type=bind,source="$(pwd)"/html,target=/usr/share/nginx/html/ \ 
+docker run  -p 80:80 
+			--name web 
+			--mount type=bind,source="$(pwd)"/html,target=/usr/share/nginx/html/
 			custom-nginx
 
 ```
+
 > Pour lancer un volume "--mount" avec la source du volume
 ```
 docker run  -p 80:80
 			--name web-volume
-			--mount source=mon-volume,target=/usr/share/nginx/html/
+			--mount source=mon-volume-web,target=/usr/share/nginx/html/
 			custom-nginx
 
 ```
 
 > Commandes : 
+
 `docker volume inspect mon-volume`
 `docker volume create \<nom du container>`
-## 2. Les réseaux Docker
+
+> Les différences entre Docker Volume  et Bind Mount  
+| Critère                     | Docker Volume                                      | Bind Mount                                           |
+|-----------------------------|----------------------------------------------------|------------------------------------------------------|
+| Localisation des données    | Géré par Docker dans `/var/lib/docker/...`         | Chemin exact du host défini par l’utilisateur        |
+| Gestion                     | Docker crée, gère et optimise le stockage          | L’utilisateur gère manuellement le dossier du host   |
+| Portabilité                 | Très portable entre environnements Docker          | Dépend du chemin exact du système hôte               |
+| Sécurité                    | Plus isolé du système hôte                         | Accès direct au système de fichiers du host          |
+| Performances                | Optimisé par Docker (souvent plus rapide)          | Peut être plus lent selon le FS du host              |
+| Cas d’usage typiques        | Données persistantes d’apps (DB, configs internes) | Dév local, partage de code, besoin d’un chemin fixe  |
+| Sauvegarde / migration      | Facile via `docker volume`                         | Dépend des outils du système hôte                    |
+
 ## 2. Les réseaux Docker
 
 Documentez les commandes importantes de cette section. 
