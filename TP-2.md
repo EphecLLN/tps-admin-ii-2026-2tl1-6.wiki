@@ -18,7 +18,19 @@ docker run  -p 80:80 \
 			custom-nginx
 
 ```
+> Pour lancer un volume "--mount" avec la source du volume
+```
+docker run  -p 80:80
+			--name web-volume
+			--mount source=mon-volume,target=/usr/share/nginx/html/
+			custom-nginx
 
+```
+
+> Commandes : 
+`docker volume inspect mon-volume`
+`docker volume create \<nom du container>`
+## 2. Les réseaux Docker
 ## 2. Les réseaux Docker
 
 Documentez les commandes importantes de cette section. 
