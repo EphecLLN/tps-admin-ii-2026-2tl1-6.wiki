@@ -193,11 +193,49 @@ Ici nous avons un ns primaire et un ns secondaire
 
 Si vous avez mis en place un des bonus proposés, documentez votre travail ici. 
 # 2.  Sécurisation DNSSEC
+> Modificiation de la conf named.conf 
 
+```
+options {
+  directory "/var/cache/bind";
+  // version statement for security to avoid hacking known weaknesses
+  // if the real version number is revealed
+  version "not currently available";
+  allow-query { any; };
+  allow-query-cache { none; };
+  recursion no;
+};
+
+zone "l1-6.ephec-ti.be." {
+  type master;
+  file "/etc/bind/db.l1-6.ephec-ti.be";
+  allow-transfer {
+    none;
+  };
+
+//DNSSEC
+  inline-signing yes;
+  dnssec-policy default;
+
+};
+
+```
 ## 2.1. Génération des clés et signature de la zone
 
 - Documentez les modifications effectuées
 - Après redémarrage de votre serveur, quels changements observez-vous? 
+
+```
+;; ANSWER SECTION:
+l1-6.ephec-ti.be.       3600    IN      DNSKEY  257 3 13 cvzXJ3GiS60NCH6Zo1VkSsYCRfQIaNwyI+geO3uL8EJTcyNQDnMEXx89 8dtSZFSc8Rj1Q2jYsjwcpgyk9AA6Kg==
+
+```
+
+```
+l1-6.ephec-ti.be.       3600    IN      SOA     ns1.l1-6.ephec-ti.be. admin.l1-6.ephec-ti.be. 2026030412 3600 900 604800 3600
+l1-6.ephec-ti.be.       3600    IN      RRSIG   SOA 13 3 3600 20260323160315 20260309150315 55261 l1-6.ephec-ti.be. UsEZVFp7EmtbXeJNS1lRZH05yMTm6nj88hsnyeafj3YI1Q0PvENoXU84 hwWKMjVRU6SkkXVBLfEFiZqkPdicOA==
+```
+
 ## 2.2. Validation de la clé publique via la zone parente
 
 - Documentez la procédure de création du record DS
@@ -207,6 +245,11 @@ Si vous avez mis en place un des bonus proposés, documentez votre travail ici.
 
  - Documentez et commentez ici les résultats obtenus en validant votre configuration avec les trois outils mentionnés. 
 ## 2.4. Configurer un résolveur pour valider le DNSSEC
+
+```
+/etc/bind # dnssec-dsfromkey /var/cache/bind/Kl1-6.ephec-ti.be*.key
+l1-6.ephec-ti.be. IN DS 55261 13 2 F61C3FCAF475256E6D787C30520E8FBCEF58B2E0CF2E809B7522039A27978E53
+```
 
 - Quelle(s) instruction(s) Bind permettent de contrôler si un résolveur effectue une validation DNSSEC ou non?  
 
