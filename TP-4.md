@@ -243,6 +243,10 @@ l1-6.ephec-ti.be.       3600    IN      RRSIG   SOA 13 3 3600 20260323160315 202
 
 ## 2.3. Tester la sécurisation d'une zone DNS
 
+<img width="758" height="874" alt="image" src="https://github.com/user-attachments/assets/4facd2b1-aab4-4be7-8360-763ad888b57e" />
+
+
+
  - Documentez et commentez ici les résultats obtenus en validant votre configuration avec les trois outils mentionnés. 
 ## 2.4. Configurer un résolveur pour valider le DNSSEC
 
