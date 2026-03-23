@@ -21,16 +21,19 @@ Le docker-compose a bien été modifié pour récupéré les variables d'environ
 
 ## 3.2. Configuration d'un utilisateur non privilégié
 
-- Documentez les modifications effectuées
-- Proposez une procédure de validation du fait que le serveur web ne peut pas effectuer d'opération dangereuse sur la DB. 
+- Le fichier woodytoys.sql exécuté au lancement du serv-db a été modifié pour ajouter un user qui ne peut faire autre chose que SELECT
+
+- Proposez une procédure de validation du fait que le serveur web ne peut pas effectuer d'opération dangereuse sur la DB.
+Tout se que je sais c'est que ça fonctionne la 
+ 
 ## 3.3.  Backup de la DB
 
 - Documentez la procédure de backup de votre base de données. 
-- Si vous avez réalisé le bonus proposé, documentez-le et prouvez son fonctionnement.    
+ Le docker-compose a bien été modifié pour crée un volume et le lier au container de la db
 
 ## 3.4. Logs de la DB
 
-- Documentez brièvement comment accéder aux logs de la DB. 
+- docker logs serv-db 
 
 # 4. Sécurisation des communications avec HTTPS
 
