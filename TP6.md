@@ -1,11 +1,12 @@
 # TP6 : Sécurisation du service web public
 
-Noms des auteurs :  ....................................
-Date de réalisation : ....................................
+Noms des auteurs :  Decreme Matthieu & Troch Stefan & Junion Benjamin
+
+Date de réalisation : 23-03-26
 
 # 2. Sécurisation serveur
 
-Documentez et faites le point ici sur l'état de sécurisation de votre serveur.  
+Le docker-compose a bien été modifié pour récupéré les variables d'environnements adéquats pour que le script php modifié puisse les utiliser
 
 # 3. Sécurisation des données
 
