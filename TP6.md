@@ -12,8 +12,11 @@ Le docker-compose a bien été modifié pour récupéré les variables d'environ
 
 ## 3.1. Isolation de la base de données
 
-- Documentez ici les modifications effectuées sur votre infrastructure pour isoler la base de données.  
-- Etablissez une procédure de validation de l'isolation de la base de données.  
+-  Le docker-compose a bien été modifié pour crée deux sub-net : 
+> Une DMZ pour le server php et le web. Un network pour le server db et le php
+
+<img width="758" height="153" alt="image" src="https://github.com/user-attachments/assets/95d2950f-6b20-4e63-85df-7ae9a7874ca1" />
+> le serv-web peut ping le serv-php mais ne connait pas serv-db
 
 ## 3.2. Configuration d'un utilisateur non privilégié
 
