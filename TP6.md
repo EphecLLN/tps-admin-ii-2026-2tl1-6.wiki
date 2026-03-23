@@ -54,11 +54,11 @@ Tout se que je sais c'est que ça fonctionne la
 <img width="848" height="333" alt="image" src="https://github.com/user-attachments/assets/1fd50bae-b0ac-4f60-91ac-5701a71aa9ae" />
 
 
->Que pense votre navigateur du certificat utilisé ?  Pourquoi ? Expliquez la problématique qui est ici mise en évidence.  
-
 ### 4.1.2. Configuration de Nginx en HTTPS pour le virtualhost ```www```
 
-- Documentez la configuration en HTTPS de nginx.  Montrez via des screenshots bien choisi qu'elle est fonctionnelle.  
+- Documentez la configuration en HTTPS de nginx.  Montrez via des screenshots bien choisi qu'elle est fonctionnelle.
+
+<img width="1005" height="249" alt="image" src="https://github.com/user-attachments/assets/7142dda1-32eb-44f0-8068-470a2917cb7f" />
 
 
 ## 4.2. Obtention d'un certificat Let's Encrypt pour le site ```www```
