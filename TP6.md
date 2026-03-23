@@ -42,8 +42,18 @@ Tout se que je sais c'est que ça fonctionne la
 ### 4.1.1. Génération du certificat auto-signé avec OpenSSL
 
  - Montrez par un screenshot la mise en place de votre certificat auto-signé.  
+<img width="1314" height="63" alt="image" src="https://github.com/user-attachments/assets/e43c7458-4ade-45ad-ad7d-b3f6eef3af4d" />
 
-{: .question }
+<img width="1528" height="612" alt="image" src="https://github.com/user-attachments/assets/57dd4076-6648-48eb-b824-4146e1126611" />
+
+<img width="825" height="104" alt="image" src="https://github.com/user-attachments/assets/5b1e2f70-16c5-4f77-ab96-d4a5a3741c83" />
+
+<img width="1524" height="82" alt="image" src="https://github.com/user-attachments/assets/a8bf21dd-4902-4a5c-a1b0-415d0c838827" />
+
+
+<img width="848" height="333" alt="image" src="https://github.com/user-attachments/assets/1fd50bae-b0ac-4f60-91ac-5701a71aa9ae" />
+
+
 >Que pense votre navigateur du certificat utilisé ?  Pourquoi ? Expliquez la problématique qui est ici mise en évidence.  
 
 ### 4.1.2. Configuration de Nginx en HTTPS pour le virtualhost ```www```
