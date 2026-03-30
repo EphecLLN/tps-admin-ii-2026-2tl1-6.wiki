@@ -71,6 +71,30 @@ mail.l1-6.ephec-ti.be.  3600    IN      A       91.134.137.7
 ;; WHEN: Sat Mar 28 14:05:15 UTC 2026
 
 ```
+
+
+ceci cetait pour la partie DNS
+
+
+pour la partie mail:
+ L'idée est d'utiliser l'image docker toute prete pour le service mail. J'ai donc téléchargé ces 2 fichiers via la commande suivante : 
+
+ ```DMS_GITHUB_URL="https://raw.githubusercontent.com/docker-mailserver/docker-mailserver/master" 
+wget "${DMS_GITHUB_URL}/compose.yaml" 
+wget "${DMS_GITHUB_URL}/mailserver.env"```
+
+```compose.yaml``` Comment lancer le container
+```mailserver.env``` parametres de config du serveur mail.
+
+j'ai suivi le tp et modifié 
+
+dans mailserver : SSL_TYPE à la valeur letsencrypt
+dans compose.yaml :  indiquez le FQDN correspondant à votre MX
+hostname: mail.l1-6.ephec-ti.be
+
+j'ai ensuite suivi le tp et créé le containair mail et créé 2 users.
+
+mes tests montrent que le service mail fonctionne en interne. pas vers lexterieur.
 - Montrez le résultat de cette première évaluation du service mail avec MXToolbox. 
 
 ### Réponses aux questions
