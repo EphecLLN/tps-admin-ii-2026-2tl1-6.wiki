@@ -81,10 +81,10 @@ pour la partie mail:
 
  ```DMS_GITHUB_URL="https://raw.githubusercontent.com/docker-mailserver/docker-mailserver/master" 
 wget "${DMS_GITHUB_URL}/compose.yaml" 
-wget "${DMS_GITHUB_URL}/mailserver.env"```
+wget "${DMS_GITHUB_URL}/mailserver.env" ```
 
-```compose.yaml``` Comment lancer le container
-```mailserver.env``` parametres de config du serveur mail.
+```compose.yaml```     Comment lancer le container
+```mailserver.env```    parametres de config du serveur mail.
 
 j'ai suivi le tp et modifié 
 
@@ -96,6 +96,10 @@ j'ai ensuite suivi le tp et créé le containair mail et créé 2 users.
 
 mes tests montrent que le service mail fonctionne en interne. pas vers lexterieur.
 - Montrez le résultat de cette première évaluation du service mail avec MXToolbox. 
+
+<img width="1430" height="380" alt="image" src="https://github.com/user-attachments/assets/9d1b0d3e-bc28-495a-af8c-f0c2766e26a0" />
+<img width="1417" height="916" alt="image" src="https://github.com/user-attachments/assets/637e7ca0-299f-44a6-89ef-d378dda2c541" />
+
 
 ### Réponses aux questions
 
