@@ -81,7 +81,8 @@ pour la partie mail:
 
  ```DMS_GITHUB_URL="https://raw.githubusercontent.com/docker-mailserver/docker-mailserver/master" 
 wget "${DMS_GITHUB_URL}/compose.yaml" 
-wget "${DMS_GITHUB_URL}/mailserver.env" ```
+wget "${DMS_GITHUB_URL}/mailserver.env"
+ ```
 
 ```compose.yaml```     Comment lancer le container
 ```mailserver.env```    parametres de config du serveur mail.
