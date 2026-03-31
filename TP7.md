@@ -173,7 +173,8 @@ l1-6.ephec-ti.be        IN      TXT     "v=spf1 ip4:91.134.137.7 -all"```
 > DKIM : Ensure email authenticity by cryptographically signing emails.
 
 ```root@mail:/# setup config dkim
-2026-03-31 08:48:19+00:00 INFO  open-dkim: Creating DKIM private key '/tmp/docker-mailserver/opendkim/keys/l1-6.ephec-ti.be/mail.private'```
+2026-03-31 08:48:19+00:00 INFO  open-dkim: Creating DKIM private key '/tmp/docker-mailserver/opendkim/keys/l1-6.ephec-ti.be/mail.private'
+```
 > cette clé est ensuite ajoutée dans le fichier de zone du DNS
 
 > DMARC
@@ -185,12 +186,18 @@ l1-6.ephec-ti.be        IN      TXT     "v=spf1 ip4:91.134.137.7 -all"```
 Documentez et commentez le résultat MXToolbox de cette étape.  
 ### 2.2.2. SPF
 
-- Documentez et commentez le résultat MXToolbox de cette étape.  
+- Documentez et commentez le résultat MXToolbox de cette étape. 
+<img width="1169" height="267" alt="image" src="https://github.com/user-attachments/assets/1ae3c7fe-1507-443e-b66e-be448fc1b3bc" />
+
+
+ 
 - Indiquez les résultats de l'envoi d'un mail vers une adresse extérieure.  
 
 ### 2.2.3. DKIM
 
 - Documentez brièvement les étapes de mise en place du DKIM. 
+
+
 - Validez cette configuration en montrant un en-tête de mail
 - Montrez et commentez le résultat de l'analyse DKIM Validator. 
 
@@ -198,11 +205,23 @@ Documentez et commentez le résultat MXToolbox de cette étape.
 
 
 - Documentez brièvement la mise en place du DMARC et commentez le résultat MXToolbox obtenu.  
+> j'ai suivi un tuto pour configurer DMARC voici le RR que j'ai rajouté dans le DNS:
+
+```
+_dmarc.l1-6.ephec-ti.be. IN TXT "v=DMARC1; p=none; rua=mailto:admin@l1-6.ephec-ti.be;"
+```
 - Montrez le score SpamAssassin et commentez-le.  Comment l'optimiser?  
+<img width="264" height="258" alt="image" src="https://github.com/user-attachments/assets/5b1ee31e-79f8-4cd4-b453-b424b1dc3c16" />
+Nous sommes sur le plus bas level selon SuperTool de MxToolbox et dmarcguide
+<img width="1075" height="53" alt="image" src="https://github.com/user-attachments/assets/43d12ee5-69ec-4c38-acb8-63fbf4344ddf" />
+Nous allons implémenter  quelques sécurités : rajouter une politique DMARC p=none devient p=reject.et on rajoute pct =100 pour avoir un BIMI
+<img width="853" height="503" alt="image" src="https://github.com/user-attachments/assets/4760f6e4-1273-47f9-989c-d0e282198ff5" />
+
+<img width="177" height="167" alt="image" src="https://github.com/user-attachments/assets/6b3de47a-65b3-4ea9-a60d-698c9cd2ab16" />
 
 ## 2.3. Filtrage du spam
 
-- Documentez brièvement l'activation et la configuration de SpamAssassin.  
+- Documentez brièvement l'activation et la configuration de SpamAssassin.  dockdocke
 - Validez son fonctionnement via la réception d'un email valide
 - Validez son fonctionnement via la réception d'un email suspect
 
