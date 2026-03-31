@@ -130,6 +130,9 @@ petit-poney@ctl:~/mail/docker-data/dms/config$
 # 2. Sécurisation du service mail
 
 
+
+
+
 ## 2.1. Analyse du chiffrement TLS
 
 ### Réponses aux questions
@@ -158,7 +161,26 @@ Documentez les éventuels bonus mis en place.
 
 ## 2.2.  Authentification du domaine 
 
+3 étapes : DMARC,DKIM,SPF
+
+> SPF : Sender policy framework : List authorized IP addresses and domains that can send email on behalf of your domain. 
+> RR DNS : 
+
+```;spf
+l1-6.ephec-ti.be        IN      TXT     "v=spf1 ip4:91.134.137.7 -all"```
+
+
+> DKIM : Ensure email authenticity by cryptographically signing emails.
+
+```root@mail:/# setup config dkim
+2026-03-31 08:48:19+00:00 INFO  open-dkim: Creating DKIM private key '/tmp/docker-mailserver/opendkim/keys/l1-6.ephec-ti.be/mail.private'```
+> cette clé est ensuite ajoutée dans le fichier de zone du DNS
+
+> DMARC
+
+
 ### 2.2.1. L'alignement des records MX-PTR-A 
+<img width="908" height="654" alt="image" src="https://github.com/user-attachments/assets/714f710f-dd3d-4e69-8635-55cd80a5d7be" />
 
 Documentez et commentez le résultat MXToolbox de cette étape.  
 ### 2.2.2. SPF
