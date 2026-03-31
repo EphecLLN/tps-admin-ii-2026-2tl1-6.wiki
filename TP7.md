@@ -12,7 +12,7 @@ Documentez brièvement la répartition de vos services sur les différents VPS, 
 # 1.  Mise en place du service mail
 
 - Documentez brièvement les étapes principales de la configuration, afin de pouvoir la reproduire en cas de problème.  
-Donner les renseignement MX et un RR de type A pour le mail. (j'ai configuré 2 serveurs)
+> voici les renseignements MX et un RR de type A pour le mail. (j'ai configuré 2 serveurs)
 
 
 ```
@@ -73,11 +73,11 @@ mail.l1-6.ephec-ti.be.  3600    IN      A       91.134.137.7
 ```
 
 
-ceci cetait pour la partie DNS
+> ceci cetait pour la partie DNS
 
 
-pour la partie mail:
- L'idée est d'utiliser l'image docker toute prete pour le service mail. J'ai donc téléchargé ces 2 fichiers via la commande suivante : 
+> pour la partie mail:
+> L'idée est d'utiliser l'image docker toute prête pour le service mail. J'ai donc téléchargé ces 2 fichiers via la commande suivante : 
 
  ```DMS_GITHUB_URL="https://raw.githubusercontent.com/docker-mailserver/docker-mailserver/master" 
 wget "${DMS_GITHUB_URL}/compose.yaml" 
@@ -87,13 +87,13 @@ wget "${DMS_GITHUB_URL}/mailserver.env"
 ```compose.yaml```     Comment lancer le container
 ```mailserver.env```    parametres de config du serveur mail.
 
-j'ai suivi le tp et modifié 
+> j'ai suivi le tp et modifié 
 
-dans mailserver : SSL_TYPE à la valeur letsencrypt
+dans mailserver : SSL_TYPE à la valeur **letsencrypt**
 dans compose.yaml :  indiquez le FQDN correspondant à votre MX
-hostname: mail.l1-6.ephec-ti.be
+hostname: **mail.l1-6.ephec-ti.be**
 
-j'ai ensuite suivi le tp et créé le containair mail et créé 2 users.
+> j'ai ensuite suivi le tp et créé le containair mail et créé 2 users.
 
 mes tests montrent que le service mail fonctionne en interne. pas vers lexterieur.
 - Montrez le résultat de cette première évaluation du service mail avec MXToolbox. 
@@ -105,8 +105,27 @@ mes tests montrent que le service mail fonctionne en interne. pas vers lexterieu
 ### Réponses aux questions
 
 1. Comment sont gérés les utilisateurs?  Via les utilisateurs Unix, un fichier, une DB? 
+> Sous forme de fichier texte
+
+```
+petit-poney@ctl:~/mail/docker-data/dms/config$ cat postfix-accounts.cf
+admin@l1-6.ephec-ti.be|{SHA512-CRYPT}$6$3b5/yBmwMTUPTzPc$scV.N5PkkeDcoKdNNEO7Zx8TeHqbQuOjLDuWGNIgY5SXyseSg1drGEX82dqHQ3/yltZzmiDyh6qVNba7O5O9p1
+stefan@l1-6.ephec-ti.be|{SHA512-CRYPT}$6$/fThERvDV20jCaDV$DAJfjUjnDEHj02qaEW6u/52Eeu6p9r3ctHSQAH/snsfp2v2cGD5vAG8BjwoLS/s.iow8C5wSrtZh3Wv/XB3oZ0
+petit-poney@ctl:~/mail/docker-data/dms/config$
+
+```
 2. Quel est le format de mailbox utilisé?  
 
+> **Maildir** un fichier par mail. Rapide, Moins de problèmes si un mail est corrompu.
+```
+./docker-data/dms/mail-data/
+└── l1-6.ephec-ti.be/
+    └── user/
+        ├── cur/   ← mails lus
+        ├── new/   ← mails non lus
+        └── tmp/   ← mails en cours de traitement
+
+```
 
 # 2. Sécurisation du service mail
 
@@ -116,9 +135,23 @@ mes tests montrent que le service mail fonctionne en interne. pas vers lexterieu
 ### Réponses aux questions
 
 - Indiquez et analyser les ports ouverts pour le chiffrement du mail
+> Selon la config ils le font tous.
+```       - "25:25"    # SMTP  (explicit TLS => STARTTLS, Authentication is DISABLED => use port 465/587 instead)
+      - "143:143"  # IMAP4 (explicit TLS => STARTTLS)
+      - "465:465"  # ESMTP (implicit TLS)
+      - "587:587"  # ESMTP (explicit TLS => STARTTLS)
+      - "993:993"  # IMAP4 (implicit TLS)
+```
+> La difference se fait entre implicit et explicit. Explicit ne chiffre pas dés le départ. STARTTLLS fait une phase initiale en clair.
+
+
 - Analysez votre capture WiresharkDémarrez une capture Wireshark sur votre poste client avant d'envoyer un message depuis un compte de votre domaine, puis de le recevoir.  
 	- Pour l'envoi, quel est le numéro de port utilisé?  S'agit-il de TLS implicite ou explicite (voir STARTTLS) ?
 	- Même question pour la réception.  
+
+<img width="1417" height="560" alt="image" src="https://github.com/user-attachments/assets/c18d7e02-6c16-4a06-8ac7-fa695c65dd57" />
+> on constate le 3way handshake. Thunderbird chiffre entierement l'échange. (port 465)
+
 
 ### Bonus
 Documentez les éventuels bonus mis en place.  
