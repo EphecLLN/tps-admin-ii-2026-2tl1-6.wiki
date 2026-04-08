@@ -1,6 +1,6 @@
 # TP7 : Sécurisation du service mail
 
-Noms des auteurs :  Troch Stéfan
+Noms des auteurs :  Troch Stéfan & Decreme Matthieu & Junion Benjamin
 Date de réalisation : 28/03/2026
 
 # Introduction
