@@ -17,10 +17,12 @@
 2. [TP2 - Suite de la découverte de Docker](https://github.com/EphecLLN/tps-admin-ii-2026-2tl1-6/wiki/TP-2)
 3. [TP3 - Configuration de sécurité de base du VPS](https://github.com/EphecLLN/tps-admin-ii-2026-2tl1-6/wiki/TP-3)
 4. [TP4 - Mise en place et sécurisation du DNS public](https://github.com/EphecLLN/tps-admin-ii-2026-2tl1-6/wiki/TP-4)
-5. [TP5 - TP5 : Configuration du service web public](https://github.com/EphecLLN/tps-admin-ii-2026-2tl1-6/wiki/TP-5)
+5. [TP5 - Configuration du service web public](https://github.com/EphecLLN/tps-admin-ii-2026-2tl1-6/wiki/TP-5)
 6. [TP6 - Sécurisation du service web public](https://github.com/EphecLLN/tps-admin-ii-2026-2tl1-6/wiki/TP6)
-7. [TP6 - Sécurisation du service web public](https://github.com/EphecLLN/tps-admin-ii-2026-2tl1-6/wiki/TP7)
-7. [TP6 - Sécurisation du service web public](https://github.com/EphecLLN/tps-admin-ii-2026-2tl1-6/wiki/TP7)
+7. [TP7 - Sécurisation du service mail](https://github.com/EphecLLN/tps-admin-ii-2026-2tl1-6/wiki/TP7)
+8. [TP8 - Haute disponibilité et optimisation des performances](-)
+9. [TP9 - Microservices et Message Broker](-)
+10. [TP10 - Centralisation des logs de deux applications Flask avec la stack Elastic (ELK)](-)
 
 
 
