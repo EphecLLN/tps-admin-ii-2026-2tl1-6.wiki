@@ -20,9 +20,9 @@
 5. [TP5 - Configuration du service web public](https://github.com/EphecLLN/tps-admin-ii-2026-2tl1-6/wiki/TP-5)
 6. [TP6 - Sécurisation du service web public](https://github.com/EphecLLN/tps-admin-ii-2026-2tl1-6/wiki/TP6)
 7. [TP7 - Sécurisation du service mail](https://github.com/EphecLLN/tps-admin-ii-2026-2tl1-6/wiki/TP7)
-8. [TP8 - Haute disponibilité et optimisation des performances](-)
-9. [TP9 - Microservices et Message Broker](-)
-10. [TP10 - Centralisation des logs de deux applications Flask avec la stack Elastic (ELK)](-)
+8. [TP8 - Haute disponibilité et optimisation des performances](https://github.com/EphecLLN/tps-admin-ii-2026-2tl1-6/wiki/)
+9. [TP9 - Microservices et Message Broker](https://github.com/EphecLLN/tps-admin-ii-2026-2tl1-6/wiki/)
+10. [TP10 - Centralisation des logs de deux applications Flask avec la stack Elastic (ELK)](https://github.com/EphecLLN/tps-admin-ii-2026-2tl1-6/wiki/)
 
 
 
