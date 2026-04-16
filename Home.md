@@ -18,7 +18,10 @@
 3. [TP3 - Configuration de sécurité de base du VPS](https://github.com/EphecLLN/tps-admin-ii-2026-2tl1-6/wiki/TP-3)
 4. [TP4 - Mise en place et sécurisation du DNS public](https://github.com/EphecLLN/tps-admin-ii-2026-2tl1-6/wiki/TP-4)
 5. [TP5 - TP5 : Configuration du service web public](https://github.com/EphecLLN/tps-admin-ii-2026-2tl1-6/wiki/TP-5)
-5. [TP6 - Sécurisation du service web public](https://github.com/EphecLLN/tps-admin-ii-2026-2tl1-6/wiki/TP6)
+6. [TP6 - Sécurisation du service web public](https://github.com/EphecLLN/tps-admin-ii-2026-2tl1-6/wiki/TP6)
+7. [TP6 - Sécurisation du service web public](https://github.com/EphecLLN/tps-admin-ii-2026-2tl1-6/wiki/TP7)
+7. [TP6 - Sécurisation du service web public](https://github.com/EphecLLN/tps-admin-ii-2026-2tl1-6/wiki/TP7)
+
 
 
 ***
