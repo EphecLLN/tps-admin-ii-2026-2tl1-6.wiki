@@ -25,7 +25,7 @@ mettre screebshot
 
 ### 🔍 Symptôme 2 — Le reverse proxy Nginx redirige `/blog` vers la page d’accueil  
 - **Résultat attendu :**  
-  L’URL `http://<IP>/blog` doit afficher le blog.
+  L’URL `http://blog.<IP>/` doit afficher le blog.
 
 - **Résultat obtenu :**  
   L’URL `/blog` redirige automatiquement vers `/`, ce qui affiche le site principal au lieu du blog.
