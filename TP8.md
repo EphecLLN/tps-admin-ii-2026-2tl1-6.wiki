@@ -208,8 +208,61 @@ Temps 3: 15.017840s
 > Pour Get LAst product; ça ne change rien, la requête SQL est celle qui ralenti tout... Ici préférer l'implémentation d'une cache.
 
 
-*Est-ce qu’il y des choses que vous pouvez mettre en place au niveau de Docker Swarm (outre les réplicas) pour améliorer les performances ? (Hints: healthchecks(pour l’api) et placement constraint (pour la base de données))
+* Est-ce qu’il y des choses que vous pouvez mettre en place au niveau de Docker Swarm (outre les réplicas) pour améliorer les performances ? (Hints: healthchecks(pour l’api) et placement constraint (pour la base de données))
 > Replicas niveau API + CACHE + health check
+
+
+* Dans les fonctionnalités de notre application, lesquelles pourrions-nous améliorer grâce à un mécanisme de cache ?
+
+> La base de donnée ( les requetes GET par exemple)
+
+ amélioration significative de la heavy computation :
+
+```
+petit-poney@ctl:~/woodytoys/services/api$ for i in {1..10}; do
+  curl -o /dev/null -s -w "Temps $i: %{time_total}s\n" "http://www.l1-6.ephec-ti.be:125/api/misc/heavy?name=test" &
+done
+[1] 2223024
+[2] 2223025
+[3] 2223026
+[4] 2223027
+[5] 2223028
+[6] 2223029
+[7] 2223030
+[8] 2223031
+[9] 2223032
+[10] 2223033
+petit-poney@ctl:~/woodytoys/services/api$ Temps 5: 5.048662s
+Temps 8: 5.044316s
+Temps 2: 5.044854s
+Temps 1: 5.051852s
+Temps 3: 5.041476s
+Temps 9: 5.046018s
+Temps 7: 5.051808s
+Temps 6: 5.042591s
+Temps 4: 5.047390s
+Temps 10: 5.041914s
+
+```
+
+GET LAST PRODUCT CEST ENCORE PLUS FOU
+```
+petit-poney@ctl:~/woodytoys/services$  for i in {1..10}; do
+  curl -o /dev/null -s -w "Temps $i: %{time_total}s\n" http://www.l1-6.ephec-ti.be:125/api/products/last
+done
+Temps 1: 15.129092s
+Temps 2: 0.061271s
+Temps 3: 0.023736s
+Temps 4: 0.011268s
+Temps 5: 0.011016s
+Temps 6: 0.027447s
+Temps 7: 0.043244s
+Temps 8: 0.009826s
+Temps 9: 0.028492s
+Temps 10: 0.032788s
+```
+
+
 
 
 ### Commandes utiles
