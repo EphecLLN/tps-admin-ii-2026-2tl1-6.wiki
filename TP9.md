@@ -131,7 +131,7 @@ channel.basic_consume(queue='orders', on_message_callback = callback, auto_ack=T
 
 > le message apparait instantanément.
 
-## 3. **API Gateway**
+## 3. **API Gateway** 
 - [ ] **Protégez votre api contre une utilisation abusive, en limitant le nombre de requêtes par minute (voir [ici](https://www.f5.com/company/blog/nginx/deploying-nginx-plus-as-an-api-gateway-part-2-protecting-backend-services/#rate-limit))**
 > J'ai suivi le tuto du lien. J'ai modifié 2 points. le nombre de requetes de l'API a 15 
 `limit_req_zone $binary_remote_addr zone=client_ip_10rs:1m rate=1r/s;
@@ -142,8 +142,59 @@ probleme :
 <img width="647" height="97" alt="image" src="https://github.com/user-attachments/assets/d7903821-10b0-4666-8a59-c5a7fc31927e" />
 > On a gagné en performances du coup 🥇 
 
+> En me promenant sur des sites sombres 🕶️  j'ai trouvé la solution sans augmenter le nombre de reques : burst
+
+` limit_req zone=client_ip_10rs burst=5; #burst autorise 5 req en plus mais conserve le 1r/s si je veux tt passer d'un coup => nodelay`
 
 
 
 
-- [ ] **Prouvez dans votre Wiki le bon fonctionnement de cette limitation, en effectuant des mesures adéquates et convaincantes.**
+
+
+- [X] **Prouvez dans votre Wiki le bon fonctionnement de cette limitation, en effectuant des mesures adéquates et convaincantes.**
+
+On a pu voir au préalable que le front est bine protégé.
+Idéalemnt nous aurions besoin d'une clé API.
+en attendant j'ai simplement appliqué la limit_req du client par son ip sur les autres routes
+`
+
+   location /api/orders {
+    proxy_pass $order_upstream;
+    limit_req zone=client_ip_10rs;
+  }
+   location /api/products {
+    proxy_pass $products_upstream;
+    limit_req zone=client_ip_10rs;
+  }
+location /api/misc/ {
+    proxy_pass $api_upstream;
+    limit_req zone=client_ip_10rs;
+  }
+
+`
+> J'ai ensuite fait un test 🧪 
+j'ai un petit script qui va certainement trop vite mais qui montre tres vite que la limite est très vite atteinte
+
+`
+for i in {1..15}; do curl -s -o /dev/null -w "%{http_code}\n" "http://woodytoys.l1-6.ephec-ti.be:125/api/orders/do?order=pizza"; done
+200
+200
+503
+503
+503
+503
+503
+503
+503
+503
+503
+503
+503
+503
+503
+`
+ps: j'ai oublié de rajouter le limit_req_status dans les autres routes. c'est tjs mieux de le faire.
+
+## **4.Et si on veut aller plus loin ?** 🪐
+Etant donné que c'est un apprentissage, je vais m'arreter la. Mais dans le lien fourni, nous pourrions aussi imposer une limite sur les request method (get,put,...)
+les autres méthodes comme le controle limité des ressources ou des méthodes n'a pas lieu d'être présent dans cet exercice.
