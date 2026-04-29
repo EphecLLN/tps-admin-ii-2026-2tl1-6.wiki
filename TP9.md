@@ -157,7 +157,7 @@ On a pu voir au préalable que le front est bine protégé.
 Idéalemnt nous aurions besoin d'une clé API.
 en attendant j'ai simplement appliqué la limit_req du client par son ip sur les autres routes
 
-`
+```
    location /api/orders {
     proxy_pass $order_upstream;
     limit_req zone=client_ip_10rs;
@@ -170,31 +170,27 @@ location /api/misc/ {
     proxy_pass $api_upstream;
     limit_req zone=client_ip_10rs;
   }
+```
 
-`
 > J'ai ensuite fait un test 🧪 
 
 >j'ai un petit script qui va certainement trop vite mais qui montre très vite que la limite est très vite atteinte
 
 `
-for i in {1..15}; do curl -s -o /dev/null -w "%{http_code}\n" "http://woodytoys.l1-6.ephec-ti.be:125/api/orders/do?order=pizza"; done
+for i in {1..6}; do curl -s -o /dev/null -w "%{http_code}\n" "http://woodytoys.l1-6.ephec-ti.be:125/api/orders/do?order=pizza"; done
 200
 200
-503
-503
-503
-503
-503
-503
-503
-503
-503
-503
-503
-503
-503
+429
+429
+429
+429
 `
->ps: j'ai oublié de rajouter le limit_req_status dans les autres routes. c'est tjs mieux de le faire.
+
+<img width="717" height="355" alt="image" src="https://github.com/user-attachments/assets/d8a2a385-771b-40d1-a911-7e6e87db5011" />
+
+> Le test va trop vite pour respecter le burst.
+
+> sur la photo j'ai spam le bouton. 
 
 ## **4.Et si on veut aller plus loin ?** 🪐
 > Etant donné que c'est un apprentissage, je vais m'arreter la. Mais dans le lien fourni, nous pourrions aussi imposer une limite sur les request method (get,put,...)
