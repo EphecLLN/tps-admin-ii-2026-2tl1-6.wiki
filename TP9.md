@@ -126,9 +126,24 @@ channel.start_consuming()
 `# déprécié,2 eme bug putain channel.basic_consume(callback, queue='orders', no_ack = True)
 channel.basic_consume(queue='orders', on_message_callback = callback, auto_ack=True)`
 
-- [ ] **Validez votre implémentation : est-ce que l’utilisateur perçoit le gain en performance? Est-ce que l’opération “lente” est toujours correctement effectuée? Et est-ce que ce système tient la montée en charge? Documentez vos observations sur votre wiki.**
+- [X] **Validez votre implémentation : est-ce que l’utilisateur perçoit le gain en performance? Est-ce que l’opération “lente” est toujours correctement effectuée? Et est-ce que ce système tient la montée en charge? Documentez vos observations sur votre wiki.**
+<img width="748" height="101" alt="image" src="https://github.com/user-attachments/assets/0c78659b-1737-4391-9d94-840b82cd6aaa" />
 
+> le message apparait instantanément.
 
 ## 3. **API Gateway**
 - [ ] **Protégez votre api contre une utilisation abusive, en limitant le nombre de requêtes par minute (voir [ici](https://www.f5.com/company/blog/nginx/deploying-nginx-plus-as-an-api-gateway-part-2-protecting-backend-services/#rate-limit))**
+> J'ai suivi le tuto du lien. J'ai modifié 2 points. le nombre de requetes de l'API a 15 
+`limit_req_zone $binary_remote_addr zone=client_ip_10rs:1m rate=1r/s;
+limit_req_zone $http_apikey zone=apikey_15rs:1m rate=15r/s;
+`
+probleme :
+* Le nombre de requetes utilisateur ne me permet plus d'afficher l'image du site
+<img width="647" height="97" alt="image" src="https://github.com/user-attachments/assets/d7903821-10b0-4666-8a59-c5a7fc31927e" />
+> On a gagné en performances du coup 🥇 
+
+
+
+
+
 - [ ] **Prouvez dans votre Wiki le bon fonctionnement de cette limitation, en effectuant des mesures adéquates et convaincantes.**
