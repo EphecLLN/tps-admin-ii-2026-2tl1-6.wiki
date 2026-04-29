@@ -156,8 +156,8 @@ probleme :
 On a pu voir au préalable que le front est bine protégé.
 Idéalemnt nous aurions besoin d'une clé API.
 en attendant j'ai simplement appliqué la limit_req du client par son ip sur les autres routes
-`
 
+`
    location /api/orders {
     proxy_pass $order_upstream;
     limit_req zone=client_ip_10rs;
@@ -173,7 +173,8 @@ location /api/misc/ {
 
 `
 > J'ai ensuite fait un test 🧪 
-j'ai un petit script qui va certainement trop vite mais qui montre tres vite que la limite est très vite atteinte
+
+>j'ai un petit script qui va certainement trop vite mais qui montre très vite que la limite est très vite atteinte
 
 `
 for i in {1..15}; do curl -s -o /dev/null -w "%{http_code}\n" "http://woodytoys.l1-6.ephec-ti.be:125/api/orders/do?order=pizza"; done
@@ -193,8 +194,8 @@ for i in {1..15}; do curl -s -o /dev/null -w "%{http_code}\n" "http://woodytoys.
 503
 503
 `
-ps: j'ai oublié de rajouter le limit_req_status dans les autres routes. c'est tjs mieux de le faire.
+>ps: j'ai oublié de rajouter le limit_req_status dans les autres routes. c'est tjs mieux de le faire.
 
 ## **4.Et si on veut aller plus loin ?** 🪐
-Etant donné que c'est un apprentissage, je vais m'arreter la. Mais dans le lien fourni, nous pourrions aussi imposer une limite sur les request method (get,put,...)
+> Etant donné que c'est un apprentissage, je vais m'arreter la. Mais dans le lien fourni, nous pourrions aussi imposer une limite sur les request method (get,put,...)
 les autres méthodes comme le controle limité des ressources ou des méthodes n'a pas lieu d'être présent dans cet exercice.
