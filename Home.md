@@ -23,7 +23,7 @@
 8. [TP8 - Haute disponibilité et optimisation des performances](https://github.com/EphecLLN/tps-admin-ii-2026-2tl1-6/wiki/)
 9. [TP9 - Microservices et Message Broker](https://github.com/EphecLLN/tps-admin-ii-2026-2tl1-6/wiki/)
 10. [TP10 - Centralisation des logs de deux applications Flask avec la stack Elastic (ELK)](https://github.com/EphecLLN/tps-admin-ii-2026-2tl1-6/wiki/)
-
+12. [TP12 - Construire un agent IA depuis zéro](https://github.com/EphecLLN/tps-admin-ii-2026-2tl1-6/wiki/TP12)
 
 
 ***
