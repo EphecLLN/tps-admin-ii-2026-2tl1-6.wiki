@@ -2,7 +2,7 @@
 
 - Nom du groupe : L1-6
 - Auteurs du rapport : Matthieu Decreme, Stefan Troch, Benjamin Junion
-- Lien vers l'issue Github du bug considéré : [Issue du groupe](https://github.com/EphecLLN/tps-admin-ii-2026-2tl1-4/issues/2)
+- Lien vers l'issue Github du bug considéré : [Issue du groupe](https://github.com/EphecLLN/tps-admin-ii-2026-2tl2-2/issues/2)
 
 ## 1. Retour sur la reproduction du bug
 Pas d'explication : 
