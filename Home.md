@@ -27,11 +27,11 @@
 
 ***
 ## Rapport de Bug Report 
-[Bug Report version wiki](https://github.com/EphecLLN/tps-admin-ii-2026-2tl1-6/wiki/Bug-Report)
-[Bug Report version Issue](https://github.com/EphecLLN/tps-admin-ii-2026-2tl1-6/issues/3)
+- [Bug Report version wiki](https://github.com/EphecLLN/tps-admin-ii-2026-2tl1-6/wiki/Bug-Report)
+- [Bug Report version Issue](https://github.com/EphecLLN/tps-admin-ii-2026-2tl1-6/issues/3)
 ***
 ## Rapport de Troubleshooting
-[TroubleShooting 1](https://github.com/EphecLLN/tps-admin-ii-2026-2tl1-6/wiki/Rapport-de-r%C3%A9solution-de-bug-:-1)
-[TroubleShooting 2](https://github.com/EphecLLN/tps-admin-ii-2026-2tl1-6/wiki/Rapport-de-r%C3%A9solution-de-bug-:-2)
+- [TroubleShooting 1](https://github.com/EphecLLN/tps-admin-ii-2026-2tl1-6/wiki/Rapport-de-r%C3%A9solution-de-bug-:-1)
+- [TroubleShooting 2](https://github.com/EphecLLN/tps-admin-ii-2026-2tl1-6/wiki/Rapport-de-r%C3%A9solution-de-bug-:-2)
 ***
 > L'IA générative à toujours été utilisé à des fins éducatives, tel que la correction orthographique ou la remise en forme. 
