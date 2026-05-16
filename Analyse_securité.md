@@ -95,10 +95,15 @@ On notera tout de même l'absence du protocole HTTPS, pas de filtrage "réel" et
 *Listez les actifs critiques de l'infrastructure WoodyToys (serveurs, bases de données, données utilisateurs, code source, etc.), et expliquez brièvement en quoi ils sont importants à protéger*
 
 - **Actif 1 :** [Base de donnée / Contient tout les informations produits, commandes]
-- **Actif 2 :** [API's/ Code source a proteger]
-- **Actif 3 :** [serveurs / Infrastructure de l'entreprise]
-- **Actif 4 :** [Frontend / Interface grapique]
-- **Actif 5 :** [Local serveur / locaux serveur chez OVH]
+- **Actif 2 :** [Reverse Proxy / Point d'entrée principal, si il y'a une faille, cela pourrait compromettre l'intégrité du service Woodytoys]
+- **Actif 3 :** [Infrastructure Docker (swarm) / Si compromis, faille et accès total possible aux services et codes sources]
+- **Actif 4 :** [RabbitMQ / Interception des messages transmis ]
+- **Actif 5 :** [Redis / système de cache ]
+- **Actif 6 :** [Frontend / Interface publique. Si atteint, on peut détourner son utilisation et transmettre des informations/ données malveillantes ]
+- **Actif 7 :** [OVH / Compromission physique pourrait compromettre l'intégralité du service ]
+- **Actif 8 :** [Code source / Logique applicative + secrets (nom users et pwd) ]
+
+
 
 - ...
 
@@ -106,19 +111,40 @@ On notera tout de même l'absence du protocole HTTPS, pas de filtrage "réel" et
 
 *Pour chaque bien identifié, listez les vulnérabilités techniques et les menaces associées.  Evaluez ensuite le risque associé et proposez des contre-mesures adéquates.  Pour cela, complétez le tableau. N'hésitez pas à justifier vos choix en complément du tableau*.
 
-| #   | Bien            | Vulnérabilité                             | Menace                    | Probabilité | Impact                                         | Estimation du risque | Contre-mesure                                                 |
-| --- | --------------- | ----------------------------------------- | ------------------------- | ----------- | ---------------------------------------------- | -------------------- | ------------------------------------------------------------- |
-| 1   | Base de données | Défaillance du système de stockage        | Perte de données          | Moyenne     | Fort                                           | Elevé                | Backup hors site                                              |
-| 2   | Base de données | Entrées utilisateurs non validées         | Injections SQL            | Moyen       | Faible (pas d'information critique dans la DB) | Moyen                | Sécurisation des champs d'input                               |
-| 3   | Serveur         | Accès non limité depuis le réseau interne | Intrusion dans le système | moyenne     | Fort                                           | Elevé                | Sécurisation des accès administrateur et ségrégation en VLANs |
-| #   | local Serveu    | Intrusion dans les locaux                 | Menace                    | Probabilité | Impact                                         | Estimation du risque | Contre-mesure                                                 |
+| #   | Bien             | Vulnérabilité                      | Menace                  | Probabilité | Impact                                              | Estimation du risque | Contre-mesure                          |
+| --- | ----------------- | ---------------------------------- | ----------------------- | ------------ | --------------------------------------------------- | -------------------- | -------------------------------------- |
+| 1   | Base de données   | Défaillance du système de stockage | Perte de données        | Moyenne      | Fort                                                | Élevé                | Backup hors site                       |
+| 2   | Base de données   | Entrées utilisateurs non validées | Injections SQL          | Moyen        | Faible (pas d'information critique dans la DB)      | Moyen                | Sécurisation des champs d’input        |
+| 3   | Reverse Proxy     | Entrée publique aux services       | Intrusion malveillante  | Moyen        | Élevé                                               | Élevé                | Firewall + mises à jour                |
+| 4   | RabbitMQ          | Interface admin ouverte            | Accès admin malveillant | Élevé        | Moyen                                               | Moyen                | VLAN IT + auth         spécifique      |
+| 5   | Redis             | Aucun pwd                          | Accès à la cache        | Élevé        | Moyen                                               | Moyen                | VLAN IT + auth         spécifique      |                                        |
+| 6   | Frontend          | Détourner son utilisation          | Accès aux données affi  | Moyen        | Moyen                                               | Moyen                | Sécuriser et build une image           | 
+| 7   | OVH               | Accès physique aux serveurs        | Panne                   | Faible       | Moyen                                               | Moyen                | redondance + backup                    | 
+| 8   | Code source       | Accès au code source               | Détourner utilisation   | Faible       | Moyen                                               | Moyen                | authentification                       |
+| 9   | Reverse Prox      | Absence HTTPS                      | interception Traffic    | Élevé       | Elevé                                               | Elevé                | TLS/HTTPS                              |                                             
+| 10   | Image Docker     | tag :latest                        | Instabilité des versions| Moyen       | Moyen                                               | Moyen                | Utiliser une version précise           |                             
+| 11   | Infrastructure   | No Backup                          | perte des données      | Moyen       | Critique                                               | Elevé                | Sauvegardes programmées                 | 
+| 12   | Reseau Overlay   | Services sur le meme reseau         | atteinte totale       | Eleve       | Eleve                                               | Elevé                | spliter les api/back/front              |
+| 13   | Logs/monitoriring| Pas de systeme de logs centralisé   | Veille malveillante   | Eleve       | Eleve                                               | Elevé                | Mettre en place un monitoring           |
+                                 
 ### 3.3.  Choix des contre-mesures et risques résiduels
 
 **Sélection des contre-mesures :**
 *Sur base de vos risques priorisés et en tenant compte d'un budget limité (PME), choisissez, parmi les contre-mesures, celles qu'il est raisonnable de mettre en place.  
 
+> La plupart des mesures me semble réalisable avec un faible budget.
+ - Mettre en place un systeme de logs
+ - TLS /HTTPS
+ - Ajout de pwd et d'authentification
+ - Si on considère que mettre en place des backup est onéreux, au moins avoir une sauvegarde du code source. La redondance est chère.
+ - Mise en place de reseaux distinct sur Docker
+
 **Risques résiduels  :**
 *Quels sont les risques qui ne seront pas couvert par des contre-mesures?  En quoi est-ce acceptable?
+
+> Redondance, Si on a un back-up, ce n'est pas dramatique pour une pme (risque négligeable d'avoir des collateurs qui ne peuvent pas travailler quelques heures).
+> Mise en place de firewalls.
+
 
 ---
 
