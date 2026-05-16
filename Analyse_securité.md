@@ -6,7 +6,15 @@
 
 ### Déclaration d'usage de l'IA
 
-Important : Décrivez ici précisément l'usage que vous avez fait d'outils IA (nom de l'outil et type d'usage).  Si un outil a été utilisé pour généré du texte, ce texte doit être explicitement identifié, et le prompt/conversation doit être référencé (ex : lien vers une page wiki contentant les échénages avec le chatbot).
+J'ai utilisé mes connaissances, les pdfs théoriques du cours et  ChatGPT (comme outil) afin d'assimiler et de visualiser si j'étais dans le bon. La partie 3 fut un peu plus complexe. La partie 5 n'est peut etre pas assez complete mais coéherente pour un étudiant en BAC 2. 
+
+<img width="693" height="540" alt="image" src="https://github.com/user-attachments/assets/97438c58-5fbb-4861-a06e-7ad880271894" />
+
+
+Discussion n°1 : https://chatgpt.com/share/6a0827ff-9934-8326-89f7-a359329366fd
+
+
+Discussion n°2 : https://chatgpt.com/share/6a086537-53c8-8326-9b2f-9158d4f3a3fd
 
 ---
 
@@ -17,7 +25,8 @@ Important : Décrivez ici précisément l'usage que vous avez fait d'outils IA (
 <img width="1660" height="1021" alt="image" src="https://github.com/user-attachments/assets/2708a79c-74c2-43eb-b088-b0babec43ea7" /> 
 <img width="945" height="1106" alt="image" src="https://github.com/user-attachments/assets/5b7adc66-4fb9-4347-a54e-d2be409d8cd5" />
 
-### 1.2. Justification du schéma
+J'ai réalisé le schéma via via Isoflow, un outil que j'ai trouvé sur google.
+### 1.2. Justification du schéma 
 
 > Le schéma tente a représenter les services mis en place pour l'entreprise Woodytoys. J'ai représenté une séparation entre le front / le back et les zones critiques tel que la DB. les load balancers sont representés mais ce sont des éléments logiques ( replicas, swarm gère lui meme la partie load balancer). 
 
@@ -152,20 +161,33 @@ On notera tout de même l'absence du protocole HTTPS, pas de filtrage "réel" et
 
 *Quels outils et processus seront utilisés pour surveiller l'infrastructure ? Comment être prévenus en cas de problème? Comment s'assurer que les contre-mesures sont toujours fonctionnelles ?*
 
----
-
+> mettre en place un système de logs centralisés avec elastic search et kibana. Le tout sur un réseau a part et connecté a un NTC. Il est important de bien enregistrer les métriques  correctement ainsi que les traces. Il faut aussi définir des niveaux ( INFO, WARN, ERROR, FATAL)
+> Pour s'assurer que le système de logs est toujours opérationnel et que les services aussi, on peut mettre en place une publication hebdomadaire des résultats et d'un envoi par mail de ceux-ci. On peut aussi prévoir un envoi de mail en cas de FATAL ou de ERROR.
 ## 5. Continuité d'Activité et Reprise (BCP / DRP)
 
 ### 5.1. Plan de Continuité d'Activité (BCP)
 
 *Comment l'entreprise maintient-elle ses opérations en cas de perturbations ?*
+C'est une bonne question. L'admin IT doit pouvoir fournir une solution temporaire le temps d'analyser les problèmes rencontrés.
 
 ### 5.2. Plan de Reprise après Sinistre (DRP)
 
 *Comment restaurer l'application et les données après un incident majeur ?*
+Il faut reset les serveurs et remettre en place la sauvegarde la plus récente et non corrompue.
+>Il est important que l'administrateur réseau effectue des sauvegardes. (Idéalement chaque soir mais si pas chaque semaine, vu le budget serré).
 
 - **Objectifs :**
-  - **RTO (Recovery Time Objective) : *valeur + justification*
-  - **RPO (Recovery Point Objective) : *valeur + justification*
-- **Stratégie de sauvegarde :**
-- **Procédure de reprise :** *Décrivez ce que vous feriez concrètement si l'application utilisée dans les TPs est victime d'une attaque.  Comment rétablir le service?*  
+  - **RTO (Recovery Time Objective) : *4H. Etant donné que nous sommes sur une PME. Il est possible que le temps de l'analyse + la remise en fonction puisse prendre une demi journée. Je suis tout seul dans le dpt IT et JUNIOR*
+  - **RPO (Recovery Point Objective) : *24H. Le débat est grand au sein de l'entrprise. Idéalement nous pouvons perdre 24H. Mais dans les faits ici nous sommes entre 24h et 120h. Nous nous penchons sur une automatisation du back-up tout les jours. Il nous faut aussi contacter OVH car il est possible qu'ils nous fournissent un système comme celui-la.*
+- **Stratégie de sauvegarde :** mettre en place un script qui automatise la sauvegarde. Ce script ne peut etre utlisé que via un user particulier.
+- **Procédure de reprise :** 
+>La première étape est de regarder les logs, d'essayer de suivre les traces et identifier les metriques ou la faille ou l'erreur a eu lieu.
+ En cas d'erreur : 
+- Analyser l'erreur, la comprendre et la corriger. 
+
+En cas de faille, compromission: 
+- Analyser les traces, les métriques et de-nouveau via les logs comprendre d'où vient l'erreur et jusqu'à quelle niveau elle s'est rependue.
+- Ensuite corriger les credentials éventuellement corrompus et corriger la faille avant de remettre le service en route (en restaurant d'un back-up non corrompu sur lequel on applique les corrections nécessaires pour contrer ces failles.
+
+
+Suite a mon échange avec ChatGPT je gagnerai a etre plus complet quant a certains points techniques mais la matiere semble comprise et en partie assimilée pour un "Junior" en Sécurité
