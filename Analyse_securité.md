@@ -83,6 +83,7 @@ La résolution se fait via le DNS interne de docker (les noms des containeurs so
 
 
 - Intégrité et confidentialité des flux
+
 | Mesure                                 | Description                                            | 
 | :------------------------------------- | :----------------------------------------------------  |
 | Utilisation d'un Reverse Proxy         | Point d'entrée unique, filtrage des entrées            |
