@@ -30,21 +30,32 @@ Une représentation des flux sous forme de flèches par dessus le schéma résea
 
 | Source           | Destination          | Protocole | Port     | Sens            | Justification            |
 | :--------------- | :------------------- | :-------- | :------- | :-------------- | :----------------------- |
-| Utilisateur      | Reverse Proxy        | Http/TCP  | 125/tcp  | Entrant         | Accès utilisateur public |
-| [Ex: Web Server] | [Zone Interne - App] | TCP       | 8080/tcp | Entrant/Sortant | Communication API        |
-| ...              | ...                  | ...       | ...      | ...             | ...                      |
-| ...              | ...                  | ...       | ...      | ...             | ...                      |
-| ...              | ...                  | ...       | ...      | ...             | ...                      |
-| ...              | ...                  | ...       | ...      | ...             | ...                      |
-| ...              | ...                  | ...       | ...      | ...             | ...                      |
-| ...              | ...                  | ...       | ...      | ...             | ...                      |
-| ...              | ...                  | ...       | ...      | ...             | ...                      || ...              | ...                  | ...       | ...      | ...             | ...                      |
+| Utilisateur      | Reverse Proxy        | HTTP/TCP  | 125/tcp  | Entrant         | Accès utilisateur public |
+| Reverse Proxy    | Front                | HTTP/TCP  | 80/tcp   | Entrant/Sortant | Routage vers interf web  |
+|  Reverse Proxy   | API Misc             | HTTP/TCP  | 5000/tcp | Entrant/Sortant | Routage API              |
+|  Reverse Proxy   | Orders Service       | HTTP/TCP  | 5000/tcp | Entrant/Sortant | Routage Commades         |
+|  Reverse Proxy   | Product Service      | HTTP/TCP  | 5000/tcp | Entrant/Sortant | Routage produits         |
+| Orders Service   | MariaDB              |MySQL/TCP  | 3306/tcp | Entrant/Sortant | lecture & ecriture DB    |
+| Product Service  | MariaDB              |MySQL/TCP  | 3306/tcp | Entrant/Sortant | lecture & ecriture DB    |
+| Product Service  | REDIS                |REDIS/TCP  | 6379/tcp | Entrant/Sortant | Mise en cache données    |
+| Orders Service   | RabbitMq             | AMQP/TCP  | 5672/tcp | Entrant/Sortant | Messages Asynchrones     |
+| WORKER           | RabbitMq             | AMQP/TCP  | 5672/tcp | Entrant/Sortant | Consommation des messages|
+|DNS DOCKER        |DNS DOCKER            |DNS        | 53/UDP   | Entrant/Sortant | Résol noms conteneurs    |
+
+La résolution se fait via le DNS interne de docker (les noms des containeurs sont repris. J'ai trouvé intéressant de l'indiquer dans la gestion des flux.
+
 
 ### 2.4. Analyse  des Flux
 
 *Analysez ces flux sous l'angle de la sécurité.*
 
-- *Quels flux sont nécessaires et pourquoi ?*
+- Les flux sont tous nécéssaires : 
+| Flux           | Justification      | 
+| Flux           | Justification      |
+| Flux           | Justification      |
+| Flux           | Justification      || Flux           | Justification      |
+
+
 - *Quels flux ont été bloqués ou restreints pour réduire la surface d'attaque (principe du moindre privilège) ?*
 - *Comment assurez-vous l'intégrité et la confidentialité de ces flux ?*
 
