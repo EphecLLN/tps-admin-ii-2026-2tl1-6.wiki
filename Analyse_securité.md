@@ -16,15 +16,12 @@ Important : Décrivez ici précisément l'usage que vous avez fait d'outils IA (
 
 *Insérez ici votre schéma réseau clair et complet. Le schéma doit utiliser les conventions habituelles et identifier :*
 
-- *Les couches hôtes et les couches conteneurisées.*
-- *Les services et les liens réseaux*.
-- *La segmentation en zone et les éventuels devices intermédiaires (FW)*.
-- *Les liens réseaux ad-hoc.*
-- *Les adresses IP et les ports.  Pour ces derniers, représentez également ceux qui sont publiés sur l'Internet.  
+<img width="1660" height="1021" alt="image" src="https://github.com/user-attachments/assets/2708a79c-74c2-43eb-b088-b0babec43ea7" /> 
+<img width="945" height="1106" alt="image" src="https://github.com/user-attachments/assets/5b7adc66-4fb9-4347-a54e-d2be409d8cd5" />
 
 ### 1.2. Justification du schéma
 
-*Expliquez vos choix architecturaux. Pourquoi cette segmentation ? Pourquoi ces adresses IP ? Vous pouvez déjà faire le lien avec l'analyse de sécurité qui vient après.*
+> Le schéma tente a représenter les services mis en place pour l'entreprise Woodytoys. J'ai représenté une séparation entre le front / le back et les zones critiques tel que la DB. les load balancers sont representés mais ce sont des éléments logiques ( replicas, swarm gère lui meme la partie load balancer). 
 
 ### 2.3. Identification et description des flux
 
@@ -33,9 +30,15 @@ Une représentation des flux sous forme de flèches par dessus le schéma résea
 
 | Source           | Destination          | Protocole | Port     | Sens            | Justification            |
 | :--------------- | :------------------- | :-------- | :------- | :-------------- | :----------------------- |
-| [Ex: Client Web] | [DMZ - Web Server]   | HTTPS     | 443/tcp  | Entrant         | Accès utilisateur public |
+| Utilisateur      | Reverse Proxy        | Http/TCP  | 125/tcp  | Entrant         | Accès utilisateur public |
 | [Ex: Web Server] | [Zone Interne - App] | TCP       | 8080/tcp | Entrant/Sortant | Communication API        |
 | ...              | ...                  | ...       | ...      | ...             | ...                      |
+| ...              | ...                  | ...       | ...      | ...             | ...                      |
+| ...              | ...                  | ...       | ...      | ...             | ...                      |
+| ...              | ...                  | ...       | ...      | ...             | ...                      |
+| ...              | ...                  | ...       | ...      | ...             | ...                      |
+| ...              | ...                  | ...       | ...      | ...             | ...                      |
+| ...              | ...                  | ...       | ...      | ...             | ...                      || ...              | ...                  | ...       | ...      | ...             | ...                      |
 
 ### 2.4. Analyse  des Flux
 
